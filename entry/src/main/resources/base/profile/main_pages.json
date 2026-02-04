@@ -1,0 +1,15 @@
+{
+  "src": [
+    "pages/Login",
+    "pages/Register",
+    "pages/Home",
+    "pages/ChatList",
+    "pages/Chat",
+    "pages/ClassList",
+    "pages/ClassDetail",
+    "pages/AssignmentList",
+    "pages/AssignmentDetail",
+    "pages/SubmitAssignment",
+    "pages/ExcellentWorks"
+  ]
+}
