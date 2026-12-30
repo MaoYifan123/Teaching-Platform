@@ -28,19 +28,35 @@ struct Chat {
   @State contactUserId: string = '';
   private userManager: UserManager = UserManager.getInstance();
   private scroller: Scroller = new Scroller();
+  private refreshTimer: number = -1;
   
   aboutToAppear() {
     const params = router.getParams() as Record<string, Object>;
     this.contactId = params['contactId'] as number;
     this.contactName = params['contactName'] as string;
     this.contactUserId = params['contactUserId'] as string;
-    
+  }
+
+  onPageShow(): void {
+    if (this.refreshTimer !== -1) return;
     this.loadMessages();
-    
-    // 定时刷新消息
-    setInterval(() => {
+    this.refreshTimer = setInterval((): void => {
       this.loadMessages();
     }, 3000);
+  }
+
+  onPageHide(): void {
+    this.stopPolling();
+  }
+
+  aboutToDisappear(): void {
+    this.stopPolling();
+  }
+
+  private stopPolling(): void {
+    if (this.refreshTimer === -1) return;
+    clearInterval(this.refreshTimer);
+    this.refreshTimer = -1;
   }
   
   async loadMessages(): Promise<void> {
